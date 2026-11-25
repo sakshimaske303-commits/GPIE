@@ -4,3 +4,4 @@
 *.npz binary
 *.nc binary
 *.tif binary
+*.html linguist-generated
