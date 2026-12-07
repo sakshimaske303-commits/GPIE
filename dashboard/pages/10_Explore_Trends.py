@@ -10,9 +10,9 @@ from styles import apply_custom_style, PALETTE
 
 apply_custom_style()
 
-st.markdown("<h1 style='text-align: center;'>📈 EXPLORE THE DATA</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align: center;'>EXPLORE THE DATA</h1>", unsafe_allow_html=True)
 st.markdown(
-    "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>Interactive Country-Level Time Series</h3>",
+    "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>Country time series</h3>",
     unsafe_allow_html=True,
 )
 st.markdown("---")
@@ -115,8 +115,8 @@ if selected_codes:
     st.plotly_chart(fig, width="stretch")
 
     st.markdown(
-        "<p class='caption-text'>Dotted lines indicate comparison-group (non-EU) countries. "
-        "Dashed vertical line marks the treatment cutoff: the European Climate Law was adopted on 30 June 2021 and entered into force on 29 July 2021.</p>",
+        "<p class='caption-text'>Dotted lines are comparison-group (non-EU) countries. "
+        "The dashed vertical line marks the treatment date: the European Climate Law was adopted on 30 June 2021 and entered into force on 29 July 2021.</p>",
         unsafe_allow_html=True,
     )
 else:

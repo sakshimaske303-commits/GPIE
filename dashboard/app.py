@@ -11,7 +11,6 @@ ROOT_DIR = os.path.dirname(BASE_DIR)                      # repo root
 
 st.set_page_config(
     page_title="GPIE — Green Policy Intelligence Engine",
-    page_icon="🛰️",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -19,7 +18,7 @@ st.set_page_config(
 apply_custom_style()
 
 st.markdown(
-    "<h1 style='text-align: center;'>🛰️ GREEN POLICY INTELLIGENCE ENGINE</h1>",
+    "<h1 style='text-align: center;'>GREEN POLICY INTELLIGENCE ENGINE</h1>",
     unsafe_allow_html=True,
 )
 st.markdown(
@@ -100,17 +99,18 @@ st.markdown(
                 border: 1px solid rgba(0, 135, 149, 0.3); border-left: 4px solid {PALETTE['coral']};
                 border-radius: 10px;">
         <p style="color:{PALETTE['coral']}; text-transform:uppercase; letter-spacing:1.5px;
-                  font-weight:700; font-size:0.85rem; margin-bottom:8px;">Why This Matters</p>
+                  font-weight:700; font-size:0.85rem; margin-bottom:8px;">In short</p>
         <p style="color:{PALETTE['text']}; font-size:1rem; line-height:1.6; margin:0;">
-            Satellite NO₂ makes it easy to compare pollution in countries that adopted a policy with countries
-            that did not. GPIE asks what such a comparison identifies when the two groups start at different
-            pollution levels, using the European Climate Law as a negative-control case. A country-level
-            difference-in-differences finds NO₂ fell about 4% more in the EU-27 than in nine neighbouring
-            non-EU countries, but the estimate is fragile and appears only two years after the law. Most of it
-            reflects that the EU-27 was more polluted to begin with: comparing EU and comparison-group pixels
-            that started at the same level leaves an estimate close to zero. The data do not require an effect
-            at the EU border, but they cannot rule one out. NO₂ fell most in the polluted north-west, inside and
-            outside the EU, for reasons the data cannot identify.
+            Satellites make it easy to compare pollution in countries that adopted a policy with countries
+            that did not. I wanted to know what that comparison really picks up when the two groups start at
+            different pollution levels. I used the European Climate Law as the test case: it has a clear date
+            and a clear border, but no plausible reason to cut NO₂ on that date. A country-level
+            difference-in-differences says NO₂ fell about 4% more in the EU-27 than in nine neighbouring
+            non-EU countries. The estimate is fragile, though, and it only shows up two years after the law.
+            Most of it comes from the EU-27 being more polluted to begin with. When I compare EU and non-EU
+            pixels that started at the same level, the estimate is close to zero. So the data do not need an
+            effect at the EU border, but they cannot rule one out either. NO₂ fell most in the polluted
+            north-west, inside and outside the EU, and the data cannot say why.
         </p>
     </div>
     """,
@@ -118,31 +118,31 @@ st.markdown(
 )
 
 st.markdown("""
-### System Overview
+### What GPIE is
 
-**GPIE** is a geospatial workflow that turns 2,192 daily Sentinel-5P TROPOMI NO₂ rasters into monthly
-country and pixel panels and tests a policy-evaluation design on them. It compares a country-level
-difference-in-differences with a pixel-level comparison of areas that started at the same pollution level,
-and describes where NO₂ fell across Europe. The research paper is the reference for every result.
+**GPIE** turns 2,192 daily Sentinel-5P TROPOMI NO₂ rasters into monthly panels, one for countries and
+one for pixels, and uses them to test a common way of evaluating policy. I compare a country-level
+difference-in-differences with a pixel-level comparison of places that started at the same pollution
+level, and I map where NO₂ fell across Europe. The research paper is the reference for every result.
 
-**Research question:** when treated and comparison countries differ in baseline pollution, what does a
-country-level DiD on satellite NO₂ identify?
+**Research question:** when treated and comparison countries start at different pollution levels, what
+does a country-level DiD on satellite NO₂ actually identify?
 
-### Navigate the Analysis
+### Pages
 
-Use the sidebar to explore:
-- **Study Design** — the treatment vs. comparison-group architecture
-- **Theoretical Foundations** — the retrieval physics behind the NO₂ column, and what makes it an independent outcome
-- **Environmental Data** — NO₂ (and, as context, vegetation health) across Europe
-- **Before After** — country-level NO₂ and NDVI, 2019 vs. 2024
-- **Control Variables** — GDP and climate controls used in the model, plus land cover and elevation as context
-- **Methodology** — how the analysis developed, its corrections and its limitations
-- **Causal Results** — the paper's results: country-level estimate, timing, composition and geography
-- **India Transferability** — running the acquisition step on a non-EU country (supplementary)
-- **Interactive Maps** — hoverable, zoomable versions of the main maps and charts
-- **Explore Trends** — country-by-country NO₂ and NDVI time series
-- **About Data** — the master dataset and data sources
-- **Pixel Level Check** — whether NO₂ fell where the EU is, or where pollution was high
+Use the sidebar:
+- **Study Design**: which countries are compared with which
+- **Theoretical Foundations**: how the satellite measures NO₂, and why that measurement does not depend on what governments report
+- **Environmental Data**: NO₂ across Europe, with vegetation health as context
+- **Before After**: NO₂ and NDVI by country, 2019 against 2024
+- **Control Variables**: the GDP and climate controls in the model, with land cover and elevation as context
+- **Methodology**: how the analysis changed, what I corrected and what it cannot show
+- **Causal Results**: the paper's results, from the country estimate to its timing, starting pollution and geography
+- **India Transferability**: the download step run on a country outside Europe (supplementary)
+- **Interactive Maps**: the main maps and charts, with hover and zoom
+- **Explore Trends**: NO₂ and NDVI over time, country by country
+- **About Data**: the full dataset and where each source comes from
+- **Pixel Level Check**: did NO₂ fall where the EU is, or where pollution was high?
 """)
 
 st.markdown("---")
@@ -152,7 +152,7 @@ st.markdown(
     f"""
     <p style="text-align:center; color:{PALETTE['coral']}; text-transform:uppercase;
               letter-spacing:1.5px; font-weight:700; font-size:0.95rem; margin-bottom:14px;">
-        Full Project Documentation
+        Documents
     </p>
     """,
     unsafe_allow_html=True,
@@ -179,7 +179,7 @@ if _available:
         with _col:
             with open(_path, "rb") as _f:
                 st.download_button(
-                    label=f"⬇ {_label}",
+                    label=f"Download {_label}",
                     data=_f.read(),
                     file_name=os.path.basename(_path),
                     mime=_mime,
@@ -203,7 +203,7 @@ st.markdown(
     <div style="text-align: center; padding: 25px; background: rgba(0, 135, 149, 0.06); border: 1px solid rgba(248, 131, 121, 0.25); border-radius: 12px;">
         <p style="color: {PALETTE['text_muted']}; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;">Developed by</p>
         <h2 style="color: {PALETTE['lagoon']}; margin: 5px 0;">SAKSHI D. MASKE</h2>
-        <p style="color: {PALETTE['coral']}; font-weight: 600;">Satellite data and policy, self-directed research</p>
+        <p style="color: {PALETTE['coral']}; font-weight: 600;">Satellite data and environmental policy</p>
     </div>
     """,
     unsafe_allow_html=True,

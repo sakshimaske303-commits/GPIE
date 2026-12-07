@@ -9,17 +9,17 @@ from styles import apply_custom_style, PALETTE
 
 apply_custom_style()
 
-st.markdown("<h1 style='text-align: center;'>📂 ABOUT & DATA ACCESS</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align: center;'>ABOUT THE DATA</h1>", unsafe_allow_html=True)
 st.markdown(
-    "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>Raw Data, Reproducibility & Contact</h3>",
+    "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>Raw data and sources</h3>",
     unsafe_allow_html=True,
 )
 st.markdown("---")
 
-st.markdown("### Download the Master Dataset")
+st.markdown("### Download the master dataset")
 st.markdown("""
-The complete, cleaned dataset used for this project's causal-inference model — 36 countries,
-2019–2024, monthly resolution — is available below for independent verification or reuse.
+This is the full, cleaned dataset behind the causal model: 36 countries, monthly, 2019–2024. You can
+download it to check my results or to reuse it.
 """)
 
 DATA_PATH = os.path.join(PROJECT_ROOT, "data", "master_dataset_control.csv")
@@ -34,7 +34,7 @@ st.dataframe(df.head(50), width="stretch")
 
 csv = df.to_csv(index=False).encode("utf-8")
 st.download_button(
-    label="⬇️ Download Full Dataset (CSV)",
+    label="Download full dataset (CSV)",
     data=csv,
     file_name="gpie_master_dataset.csv",
     mime="text/csv",
@@ -44,7 +44,7 @@ st.markdown(f"<p class='caption-text'>Showing first 50 of {len(df):,} total rows
 
 st.markdown("---")
 
-st.markdown("### Data Sources & Citations")
+st.markdown("### Data sources")
 st.markdown("""
 | Dataset | Provider | Access Method |
 |---|---|---|

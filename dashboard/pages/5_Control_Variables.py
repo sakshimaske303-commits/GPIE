@@ -14,32 +14,31 @@ def render_map(png_name, html_name, height=520):
 
 apply_custom_style()
 
-st.markdown("<h1 style='text-align: center;'>💶 CONTROL VARIABLES & CONTEXT</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align: center;'>CONTROLS AND CONTEXT</h1>", unsafe_allow_html=True)
 st.markdown(
-    "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>Controls Used in the Model, and Environmental Context</h3>",
+    "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>What the model controls for, and what is only context</h3>",
     unsafe_allow_html=True,
 )
 st.markdown("---")
 
 st.markdown("""
-### Why These Variables Matter
+### What is in the model and what is not
 
-The country-level model controls for **GDP, temperature and precipitation** (with wind speed,
-boundary-layer height and COVID-19 stringency as robustness checks). Land cover and elevation are **not**
-in the model: they are fixed over time, so country fixed effects absorb them, and they are shown here only
-as environmental context.
+The country-level model controls for **GDP, temperature and precipitation**. Wind speed, boundary-layer
+height and COVID-19 stringency are added as robustness checks. Land cover and elevation are **not** in
+the model. They do not change over time, so the country fixed effects already absorb them. I show them
+here only as environmental context.
 """)
 
 tab1, tab2, tab3, tab4 = st.tabs(["GDP", "Land Cover", "Elevation", "Climate"])
 
 with tab1:
     st.markdown("""
-    ### Gross Domestic Product (2019–2024 Average)
+    ### Gross Domestic Product (2019–2024 average)
 
-    GDP is used as a **control variable** in the Difference-in-Differences model, accounting for
-    each country's economic scale. Because GDP is highly right-skewed (a few large economies vastly
-    outsize most others), this map uses a **log₁₀ color scale** to make differences across all
-    36 countries visually interpretable.
+    GDP is a **control variable** in the difference-in-differences model, for the size of each economy.
+    A few large economies are much bigger than all the others, so this map uses a **log₁₀ colour scale**
+    to make the differences across all 36 countries visible.
     """)
     render_map("gdp_choropleth_map.png", "gdp_choropleth_map.html")
     st.markdown(
@@ -49,40 +48,39 @@ with tab1:
 
 with tab2:
     st.markdown("""
-    ### Dominant Land Cover Class (EU-27)
+    ### Dominant land cover class (EU-27)
 
-    Each country is shaded by its single largest ESA WorldCover land cover class, providing 
-    environmental baseline context. Land cover is a **static, time-invariant variable** — in the 
-    causal model, it is fully absorbed by country fixed effects rather than entered as an explicit 
-    regressor.
+    Each country is shaded by its largest ESA WorldCover land cover class, as background context. Land
+    cover **does not change over time** here, so in the causal model the country fixed effects absorb it
+    and it is not entered as a separate regressor.
     """)
     render_map("land_cover_dominant_class_map.png", "land_cover_dominant_class_map.html")
     st.markdown(
-        "<p class='caption-text'>Source: ESA WorldCover 10m v200 (2021) — EU-27 only</p>",
+        "<p class='caption-text'>Source: ESA WorldCover 10m v200 (2021), EU-27 only</p>",
         unsafe_allow_html=True,
     )
 
 with tab3:
     st.markdown("""
-    ### Mean Elevation (EU-27)
+    ### Mean elevation (EU-27)
 
-    Elevation provides topographic context — terrain can influence local pollution dispersion and 
-    settlement patterns. Like land cover, elevation is a **static, time-invariant variable**, fully 
-    absorbed by country fixed effects in the causal model rather than entered as an explicit regressor.
+    Elevation shows the shape of the land. Terrain can affect how pollution spreads and where people
+    live. Like land cover, elevation **does not change over time**, so the country fixed effects absorb
+    it and it is not entered as a separate regressor.
     """)
     render_map("dem_elevation_map.png", "dem_elevation_map.html")
     st.markdown(
-        "<p class='caption-text'>Source: Copernicus DEM GLO-30 — EU-27 only</p>",
+        "<p class='caption-text'>Source: Copernicus DEM GLO-30, EU-27 only</p>",
         unsafe_allow_html=True,
     )
 
 with tab4:
     st.markdown("""
-    ### Mean Temperature (2019–2024 Average)
+    ### Mean temperature (2019–2024 average)
 
-    Temperature and precipitation are used as **time-varying control variables** in the causal model, 
-    accounting for weather-driven variation in NO₂ concentration independent of policy effects — for 
-    example, colder months tend to show higher pollution readings due to heating-related emissions.
+    Temperature and precipitation are **time-varying controls** in the causal model. They take out the
+    changes in NO₂ that come from the weather and not from policy. For example, colder months tend to
+    show more pollution because of heating.
     """)
     render_map("climate_temperature_map.png", "climate_temperature_map.html")
     st.markdown(

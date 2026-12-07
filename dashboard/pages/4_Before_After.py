@@ -14,20 +14,19 @@ def render_map(png_name, html_name, height=560):
 
 apply_custom_style()
 
-st.markdown("<h1 style='text-align: center;'>📊 BEFORE vs. AFTER</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align: center;'>BEFORE AND AFTER</h1>", unsafe_allow_html=True)
 st.markdown(
-    "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>NO₂ and NDVI Levels: 2019 vs. 2024</h3>",
+    "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>NO₂ and NDVI, 2019 against 2024</h3>",
     unsafe_allow_html=True,
 )
 st.markdown("---")
 
 st.markdown("""
-### Visual Comparison Across the Study Period
+### 2019 against 2024
 
-These side-by-side comparisons show conditions across all 36 countries (EU-27 + 9-country comparison group)
-in **2019** — the pre-treatment baseline year — versus **2024**, the most recent complete year
-of data. Each pair of panels uses an **identical color scale**, so any visible color shift
-represents a genuine change, not a scaling artifact.
+These maps show all 36 countries (the EU-27 and the nine comparison countries) in **2019**, the year
+before treatment, and in **2024**, the latest full year of data. Both panels in each pair use the
+**same colour scale**, so a change in colour is a real change and not a result of the scaling.
 """)
 
 tab1, tab2 = st.tabs(["NO₂ (Nitrogen Dioxide)", "NDVI (Vegetation Health)"])
@@ -40,19 +39,19 @@ with tab1:
     col1, col2 = st.columns(2)
     with col1:
         st.markdown("""
-        #### What the Map Shows
+        #### What the map shows
 
-        Lower NO₂ is visible in 2024 than in 2019 across much of the EU-27, most clearly in the
-        Benelux countries and Germany, while the Western Balkan comparison countries change little
-        (country-level annual means; descriptive only).
+        NO₂ is lower in 2024 than in 2019 across much of the EU-27, most clearly in the Benelux countries
+        and Germany. The Western Balkan comparison countries change little. These are country-level
+        annual means, so this only describes what happened.
         """)
     with col2:
         st.markdown("""
-        #### Why This Matters
+        #### What it cannot show
 
-        A before/after map cannot show what the Climate Law did. The *Causal Results* page shows that
-        the EU-27's decline is larger than the comparison group's at country level, that it is not timed to
-        the law, and that most of it disappears when areas with the same starting pollution are compared.
+        A before-and-after map cannot show what the Climate Law did. The *Causal Results* page shows that
+        the EU-27 fell more than the comparison group at country level, that the fall is not timed to the
+        law, and that most of it disappears when I compare areas that started at the same pollution level.
         """)
 
 with tab2:
@@ -63,19 +62,19 @@ with tab2:
     col1, col2 = st.columns(2)
     with col1:
         st.markdown("""
-        #### What the Map Shows
+        #### What the map shows
 
-        Vegetation health across Europe shows relatively stable patterns between 2019 and 2024, 
-        with no dramatic shift comparable to the NO₂ decline visible in the other tab.
+        Vegetation across Europe looks fairly stable between 2019 and 2024. There is no big shift like
+        the NO₂ fall in the other tab.
         """)
     with col2:
         st.markdown("""
-        #### Why This Matters
+        #### Why it is here
 
-        NDVI is context here and is not part of the research paper. An earlier supplementary model
-        (baseline specification, same comparison group as NO₂) found a small relative decline in EU-27
-        NDVI (−0.0194, p = 0.008). It is an exploratory association only: land-use change, drought and
-        agricultural policy are not controlled for (see the *Methodology* page).
+        NDVI is only context and is not part of the research paper. An earlier supplementary model
+        (baseline specification, same comparison group as NO₂) found a small relative fall in EU-27
+        NDVI (−0.0194, p = 0.008). This is an exploratory association only, because land-use change,
+        drought and agricultural policy are not controlled for (see the *Methodology* page).
         """)
 
 st.markdown("---")

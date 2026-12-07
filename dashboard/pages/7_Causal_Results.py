@@ -50,7 +50,7 @@ spec = ident["specifications"]
 main = spec["S2 S1 + EU-specific month-of-year effects"]
 pct = 100 * main["coefficient"] / ident["eu_pre_treatment_mean"]
 
-st.markdown("<h1 style='text-align: center;'>🔬 RESULTS</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align: center;'>RESULTS</h1>", unsafe_allow_html=True)
 st.markdown(
     "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>Membership or Instruments? Satellite NO₂, Baseline Pollution and the European Climate Law</h3>",
     unsafe_allow_html=True,
@@ -58,20 +58,20 @@ st.markdown(
 st.markdown("---")
 
 st.markdown("""
-**Research question.** When treated and comparison countries differ in baseline pollution, what does a
-country-level difference-in-differences on satellite NO₂ identify? **RQ1:** how much of the country-level
-estimate is explained by the difference in pre-treatment NO₂ between the groups? **RQ2:** when EU and
-comparison areas are compared at the same starting level, where did NO₂ fall?
+**Research question.** When treated and comparison countries start at different pollution levels, what does
+a country-level difference-in-differences on satellite NO₂ identify? **RQ1:** how much of the country-level
+estimate comes from the gap in pre-treatment NO₂ between the groups? **RQ2:** when EU and comparison areas
+are compared at the same starting level, where did NO₂ fall?
 
-The European Climate Law (July 2021) is used as a negative-control case: it has a clear date and border but no
-plausible dated effect on NO₂, so an estimate that looks like an effect needs another explanation. This
-framing came after the first results; the project began as an evaluation of the law (see the Development Log).
+I use the European Climate Law (July 2021) as a negative-control case. It has a clear date and border but no
+plausible dated effect on NO₂, so an estimate that looks like an effect needs another explanation. I came to
+this framing after the first results. The project began as an evaluation of the law (see the Development Log).
 """)
 
 st.markdown("---")
 
 # 1. Country-level estimate
-st.markdown("### 1. The Country-Level Estimate")
+st.markdown("### 1. The country-level estimate")
 
 col1, col2, col3 = st.columns(3)
 with col1:
@@ -120,10 +120,10 @@ st.dataframe(pd.DataFrame(rows, columns=["Specification", "EU × post (10⁻⁶ 
 
 ri = country["randomization_inference"]
 st.info(
-    f"**Stable under the usual checks, fragile under others.** Year-month fixed effects, weather and COVID-19 controls, "
-    f"excluding the COVID-19 or energy-crisis months, leaving out any one comparison country and a wild cluster "
-    f"bootstrap (p = {ident['inference']['S2']['wild_cluster_bootstrap_p']:.3f}) leave it in place. Without the winter "
-    f"months, with area weights, or with log GDP or real GDP per capita it is no longer significant, and randomization inference gives "
+    f"**Stable under the usual checks, fragile under others.** It holds with year-month fixed effects, weather and "
+    f"COVID-19 controls, without the COVID-19 or energy-crisis months, without any one comparison country, and with a "
+    f"wild cluster bootstrap (p = {ident['inference']['S2']['wild_cluster_bootstrap_p']:.3f}). It stops being significant "
+    f"without the winter months, with area weights, or with log GDP or real GDP per capita, and randomization inference gives "
     f"p = {ri['p_coefficient']:.2f} on the coefficient (p = {ri['p_t_statistic']:.3f} on the t-statistic)."
 )
 
@@ -138,31 +138,31 @@ trend = ident["eu_specific_trend"]["did"]
 shift_p = [shifts[k]["p_value"] for k in ("-12 months", "-6 months", "+6 months", "+12 months")]
 st.markdown(
     f"""
-Relative to July 2020 – June 2021, the two pre-treatment blocks are not significant (joint p = {blocks['pre_trend_joint_p']:.2f}),
-the first two years after the law show no change (p = {blocks['Jul 2021-Jun 2022']['p_value']:.2f} and
-{blocks['Jul 2022-Jun 2023']['p_value']:.2f}), and the estimate comes from July 2023 – June 2024
+Compared with July 2020 – June 2021, the two pre-treatment blocks are not significant (joint p = {blocks['pre_trend_joint_p']:.2f}).
+The first two years after the law show no change (p = {blocks['Jul 2021-Jun 2022']['p_value']:.2f} and
+{blocks['Jul 2022-Jun 2023']['p_value']:.2f}). The estimate comes from July 2023 – June 2024
 ({e6(blocks['Jul 2023-Jun 2024']['coefficient']):+.2f} × 10⁻⁶, p = {blocks['Jul 2023-Jun 2024']['p_value']:.3f}).
-Without November – February the post-treatment blocks decline gradually rather than in a late step, and July 2019 – June 2020 is also below the reference block.
-Shifting the treatment date by ±6 or ±12 months is also significant (p between {min(shift_p):.3f} and {max(shift_p):.3f}),
+Without November – February the post-treatment blocks fall gradually instead of in one late step, and July 2019 – June 2020 is also below the reference block.
+Moving the treatment date by ±6 or ±12 months is also significant (p between {min(shift_p):.3f} and {max(shift_p):.3f}),
 and with an EU-specific linear trend the treatment coefficient is {e6(trend['coefficient']):+.2f} × 10⁻⁶ (p = {trend['p_value']:.2f}).
-The relative decline is not tied to July 2021.
+So the relative fall is not tied to July 2021.
 """
 )
 
 st.markdown("---")
 
 # 3. Composition (RQ1)
-st.markdown("### 3. Baseline Composition (RQ1)")
+st.markdown("### 3. Starting pollution levels (RQ1)")
 st.image(os.path.join(PROJECT_ROOT, "outputs", "plots", "placebo_assignments.png"), width="stretch")
 lvl = country["with pre-treatment level x post"]
 ec = extra["country_level"]
 st.markdown(
     f"""
-Across {ri['n_perm']} random assignments of the treatment label to 27 of the 36 countries, the DiD estimate follows
-how much more polluted the labelled group was before treatment (r = {ri['correlation_estimate_with_pre_level_gap']:.2f}),
-and the EU-27's estimate is close to what its pre-treatment gap ({ri['real_assignment']['pre_level_gap']:.1f} × 10⁻⁶) predicts.
+I gave the treatment label to 27 of the 36 countries at random, {ri['n_perm']} times. The DiD estimate follows how much
+more polluted the labelled group was before treatment (r = {ri['correlation_estimate_with_pre_level_gap']:.2f}), and the
+EU-27's estimate is close to what its own pre-treatment gap ({ri['real_assignment']['pre_level_gap']:.1f} × 10⁻⁶) predicts.
 Random labels are significant at 5% in {100 * ri['share_of_random_assignments_significant_at_5pct']:.1f}% of draws,
-partly because groups that differ in starting level diverge for the same reason.
+partly because groups that start at different levels drift apart for the same reason.
 """
 )
 comp_rows = [
@@ -194,38 +194,38 @@ st.dataframe(pd.DataFrame(px_rows, columns=["Model (country × class × month ce
 mb = extra["pixel_level"]["12-month blocks, matched"]
 st.markdown(
     f"""
-On {grid_checks['pixels']['eu'] + grid_checks['pixels']['control']:,} pixels, the decline grows with the pixel's
-pre-treatment level in both groups. Comparing EU pixels only with comparison-group pixels of the same class removes
-about {100 * (1 - mt['coefficient'] / um['coefficient']):.0f}% of the estimate. In 12-month blocks the matched
+Across {grid_checks['pixels']['eu'] + grid_checks['pixels']['control']:,} pixels, the fall grows with the pixel's
+pre-treatment level in both groups. When I compare EU pixels only with comparison-group pixels of the same class,
+about {100 * (1 - mt['coefficient'] / um['coefficient']):.0f}% of the estimate disappears. In 12-month blocks the matched
 estimate shows no break at the law (all blocks p ≥ {min(v['p_value'] for v in mb.values()):.2f}). Its interval still
-admits a relative decline of up to about half the country-level estimate, so the data do not require an effect at
-the EU border but cannot rule one out.
+allows a relative fall of up to about half the country-level estimate. So the data do not need an effect at the EU
+border, but they cannot rule one out.
 """
 )
 
 st.markdown("---")
 
 # 4. Geography (RQ2)
-st.markdown("### 4. Where NO₂ Fell (RQ2)")
+st.markdown("### 4. Where NO₂ fell (RQ2)")
 st.image(os.path.join(PROJECT_ROOT, "outputs", "plots", "no2_change_by_country.png"), width="stretch")
 st.markdown("""
 Polluted pixels lost about 15–25% of their NO₂ in north-western Europe, including the non-EU United Kingdom and
-Switzerland, and 0–6% in south-eastern Europe, including EU members and Serbia; polluted western Turkey, outside the
-sample, did not decline. The regional contrast depends partly on winter retrievals, and its cause is not identified.
+Switzerland, and 0–6% in south-eastern Europe, including EU members and Serbia. Polluted western Turkey, outside the
+sample, did not fall. The regional contrast depends partly on winter retrievals, and I cannot say what caused it.
 Full detail is on the *Pixel Level Check* page.
 """)
 
 st.markdown(
     "<p class='caption-text'>The highly polluted comparison pixels are mostly in the United Kingdom, which shares "
-    "EU-derived vehicle emission standards, so this check separates EU membership from pollution level, not EU-origin "
-    "regulation from its absence.</p>",
+    "EU-derived vehicle emission standards. So this check separates EU membership from pollution level, but not "
+    "EU-origin regulation from its absence.</p>",
     unsafe_allow_html=True,
 )
 
 st.markdown("---")
 
 # 5. Positive control
-st.markdown("### 5. Positive Control")
+st.markdown("### 5. Positive control")
 st.image(os.path.join(PROJECT_ROOT, "outputs", "plots", "positive_control.png"), width="stretch")
 pc = load_json("positive_control.json")
 fmt_p = lambda v: "<0.001" if v < 0.001 else f"{v:.3f}"
@@ -243,13 +243,13 @@ st.dataframe(pd.DataFrame(pc_rows, columns=["Reduction added", "Added (country)"
 rand = pc["country_random"]
 st.markdown(
     f"""
-A known proportional reduction is added to EU-27 NO₂ from July 2021 and the models are run again. The country model
-recovers it in full; the matched pixel model recovers about four-fifths, because it gives the less polluted classes
+To test this, I add a known proportional reduction to EU-27 NO₂ from July 2021 and run the models again. The country
+model finds all of it. The matched pixel model finds about four-fifths, because it gives the less polluted classes
 more weight. A 2.5% reduction moves the matched estimate to {pc['pixel_real']['0.025']['matched']['coefficient']:+.2f}
 × 10⁻⁶ (p = {pc['pixel_real']['0.025']['matched']['p_value']:.3f}), and with 80% power it detects a uniform reduction of
 {pc['pixel_real']['matched_mde_as_uniform_reduction_pct']:.1f}% ({pc['pixel_real']['matched_minimum_detectable_effect_80pct_power']:.2f} × 10⁻⁶). So the near-zero
-matched estimate is not a matter of low power. Across 999 random groups of 27 countries, a 5% reduction is detected
-in {100 * rand['0.050']['share_significant_negative']:.0f}% and a 10% reduction in
+matched estimate is not because the test is too weak. Across 999 random groups of 27 countries, a 5% reduction is
+detected in {100 * rand['0.050']['share_significant_negative']:.0f}% and a 10% reduction in
 {100 * rand['0.100']['share_significant_negative']:.0f}%.
 """
 )
@@ -257,7 +257,7 @@ in {100 * rand['0.050']['share_significant_negative']:.0f}% and a 10% reduction 
 st.markdown("---")
 
 # 6. Ground stations
-st.markdown("### 6. Ground Stations")
+st.markdown("### 6. Ground stations")
 eea = load_json("eea_validation.json")
 ag, gd = eea["agreement_background"], eea["did_background"]
 g_rows = []
@@ -273,18 +273,18 @@ dec = eea["december_2023"]
 st.markdown(
     f"""
 EEA background stations ({len(gd['countries'])} countries; no UK data after 2019) agree with the satellite pixels they sit in:
-monthly r = {ag['pooled_monthly_r']:.2f}, median r over time within a station = {ag['median_within_station_r']:.2f}. In relative
-terms the stations give the same size of EU-27 decline as the satellite at the same places, but it is not significant, and it
-does not depend on winter. In December 2023 stations in Denmark and Sweden were {dec['DK']['stations']:+.0f}% and
+monthly r = {ag['pooled_monthly_r']:.2f}, and the median r over time within a station is {ag['median_within_station_r']:.2f}.
+In relative terms the stations show the same size of EU-27 fall as the satellite at the same places, but it is not
+significant, and it does not depend on winter. In December 2023 stations in Denmark and Sweden were {dec['DK']['stations']:+.0f}% and
 {dec['SE']['stations']:+.0f}% against December 2022/2024, while the satellite at the same stations was
-{dec['DK']['satellite']:+.0f}% and {dec['SE']['satellite']:+.0f}%: that month is a retrieval artefact.
+{dec['DK']['satellite']:+.0f}% and {dec['SE']['satellite']:+.0f}%. So that month is a retrieval artefact.
 """
 )
 
 st.markdown("---")
 
 # Raw group means
-st.markdown("### EU-27 vs. Comparison Group — Average NO₂")
+st.markdown("### EU-27 and comparison group: average NO₂")
 
 
 @st.cache_data
@@ -318,8 +318,8 @@ fig_bar.update_layout(
 )
 st.plotly_chart(fig_bar, width="stretch")
 st.markdown(
-    "<p class='caption-text'>Raw group means (descriptive). The EU-27 started out about 50% more polluted than the "
-    "comparison group, which is the difference the composition checks above are about.</p>",
+    "<p class='caption-text'>Raw group means, only descriptive. The EU-27 started out about 50% more polluted than the "
+    "comparison group. That gap is what the composition checks above are about.</p>",
     unsafe_allow_html=True,
 )
 
@@ -332,15 +332,15 @@ These use the **baseline model** (country and common calendar-month fixed effect
 
 - **Quarterly event study** (`causal_inference_event_study.py`): with a seasonal cycle common to both groups,
   5 of the 9 pre-treatment quarters and 7 of the 14 post-treatment quarters differ significantly from 2021Q2,
-  in a seasonal pattern (positive in Q1/Q4, negative in Q2/Q3). Giving the EU its own seasonal cycle (12-month
-  blocks above) removes the pre-treatment differences.
-- **Higher/lower-baseline split** (`causal_inference_robustness_checks.py`): the decline is concentrated in the
-  14 EU members with higher pre-treatment NO₂. The split is defined by the outcome and was chosen after seeing the
-  result; the composition checks above are the formal version of this point.
+  in a seasonal pattern (positive in Q1/Q4, negative in Q2/Q3). When the EU gets its own seasonal cycle (12-month
+  blocks above), the pre-treatment differences go away.
+- **Higher/lower-baseline split** (`causal_inference_robustness_checks.py`): the fall is concentrated in the
+  14 EU members with higher pre-treatment NO₂. The split is defined by the outcome, and I chose it after seeing the
+  result. The composition checks above are the proper version of this point.
 - **Synthetic control** (`synthetic_control.py`): post-treatment gap −1.45 × 10⁻⁶; the EU-27 ranks 2nd of 10 in
   the in-space placebo (1st by gap relative to pre-treatment fit). With ten units this is weak evidence either way.
-- **NDVI** (`causal_inference_ndvi.py`): −0.0194 (p = 0.008). An exploratory association, not evidence that the
-  Climate Law affected vegetation: land-use change, drought and agricultural policy are not controlled for.
+- **NDVI** (`causal_inference_ndvi.py`): −0.0194 (p = 0.008). This is an exploratory association, not evidence that
+  the Climate Law affected vegetation, because land-use change, drought and agricultural policy are not controlled for.
 """)
     st.image(os.path.join(PROJECT_ROOT, "outputs", "plots", "event_study_plot.png"), width="stretch")
     st.image(os.path.join(PROJECT_ROOT, "outputs", "plots", "synthetic_control_gap.png"), width="stretch")

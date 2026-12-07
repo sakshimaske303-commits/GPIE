@@ -11,18 +11,18 @@ from styles import apply_custom_style, PALETTE, embed_html
 
 apply_custom_style()
 
-st.markdown("<h1 style='text-align: center;'>🔎 PIXEL-LEVEL CHECK</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align: center;'>PIXEL-LEVEL CHECK</h1>", unsafe_allow_html=True)
 st.markdown(
-    "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>Pollution Level or EU Membership?</h3>",
+    "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>Pollution level or EU membership?</h3>",
     unsafe_allow_html=True,
 )
 st.markdown("---")
 
 st.markdown("""
-The country-level model finds that NO₂ fell more in the EU-27 than in the comparison group. A country
-average cannot say **where** inside a country that happened. So every daily 0.1° raster was kept
-(2,192 days) and the question was asked again at pixel level: does NO₂ fall more where the EU is, or
-where pollution was high to begin with?
+The country-level model finds that NO₂ fell more in the EU-27 than in the comparison group. But a country
+average cannot say **where** inside a country that happened. So I kept every daily 0.1° raster (2,192 days)
+and asked the question again at pixel level: does NO₂ fall more where the EU is, or where pollution was
+high to begin with?
 """)
 
 with open(os.path.join(PROJECT_ROOT, "data", "grid_baseline_checks.json"), encoding="utf-8") as f:
@@ -37,14 +37,14 @@ with col3:
     st.metric("MATCHED ON POLLUTION LEVEL", "−0.21 × 10⁻⁶", "p = 0.348", delta_color="off")
 
 st.warning(
-    "**Result: most of the country-level estimate reflects starting pollution level.** The decline grows with how polluted a pixel was before "
-    "treatment, and it is large in north-western Europe on both sides of the EU border (Germany −21%, United "
-    "Kingdom −20%, Switzerland −18%) and small in south-eastern Europe on both sides of it (Romania −4%, "
-    "Serbia 0%). The cause of that regional pattern is not identified, and its size depends on winter months."
+    "**Result: most of the country-level estimate comes from the starting pollution level.** The fall grows with how "
+    "polluted a pixel was before treatment. It is large in north-western Europe on both sides of the EU border "
+    "(Germany −21%, United Kingdom −20%, Switzerland −18%) and small in south-eastern Europe on both sides of it "
+    "(Romania −4%, Serbia 0%). I cannot say what causes that regional pattern, and its size depends on the winter months."
 )
 
 st.markdown("---")
-st.markdown("### Change by Starting Pollution Level")
+st.markdown("### Change by starting pollution level")
 
 chart = os.path.join(PROJECT_ROOT, "outputs", "interactive", "no2_change_by_baseline.html")
 if os.path.exists(chart):
@@ -76,7 +76,7 @@ st.markdown(
 )
 
 st.markdown("---")
-st.markdown("### The DiD, Comparing Like with Like")
+st.markdown("### The DiD, comparing like with like")
 
 main = checks["classes from Jan 2019 - Jun 2021, all months"]
 alt = checks["classes from 2019 only, estimated on 2020-2024"]
@@ -91,13 +91,13 @@ did = pd.DataFrame([
 st.dataframe(did, hide_index=True, width="stretch")
 
 st.markdown("""
-Without matching, the cell-level model returns the country-level estimate. With pixels compared only
-against comparison-group pixels of the same pollution class, most of it disappears and what remains is
-not significant.
+Without matching, the cell-level model gives back the country-level estimate. When pixels are compared only
+with comparison-group pixels of the same pollution class, most of it disappears, and what is left is not
+significant.
 """)
 
 st.markdown("---")
-st.markdown("### Country by Country: a Regional Pattern")
+st.markdown("### Country by country: a regional pattern")
 
 st.image(os.path.join(PROJECT_ROOT, "outputs", "plots", "no2_change_by_country.png"), width="stretch")
 
@@ -121,11 +121,11 @@ st.dataframe(regions, hide_index=True, width="stretch")
 
 st.markdown("""
 Within the north-west and within the south-east, the difference across the EU border is small and not
-significant, though with two comparison countries in the north-west the interval is wide. Between the
-two regions, inside the EU, the difference is larger than any EU-versus-comparison estimate. The two halves
-of the comparison group also differ from each other, so the overall matched estimate averages two opposite
-comparisons. Winter months carry much of the size of these estimates; in percentage terms the regional
-gradient is still there in March–October (the dots in the chart).
+significant, though with only two comparison countries in the north-west the interval is wide. Between the
+two regions, inside the EU, the difference is bigger than any EU-versus-comparison estimate. The two halves
+of the comparison group also differ from each other, so the overall matched estimate is an average of two
+opposite comparisons. Winter months carry much of the size of these estimates, but in percentage terms the
+regional gradient is still there in March–October (the dots in the chart).
 """)
 
 ext = json.load(open(os.path.join(PROJECT_ROOT, "data", "stress_tests.json"), encoding="utf-8"))["extended_comparison"]
@@ -139,7 +139,7 @@ st.markdown(
 )
 
 st.markdown("---")
-st.markdown("### Random Group Assignment")
+st.markdown("### Random group assignment")
 
 st.image(os.path.join(PROJECT_ROOT, "outputs", "plots", "placebo_assignments.png"), width="stretch")
 st.markdown(
@@ -150,7 +150,7 @@ st.markdown(
 )
 
 st.markdown("---")
-st.markdown("### Where NO₂ Fell")
+st.markdown("### Where NO₂ fell")
 
 pixel_map = os.path.join(PROJECT_ROOT, "outputs", "interactive", "no2_pixel_change_map.html")
 if os.path.exists(pixel_map):
@@ -160,7 +160,7 @@ else:
     st.image(os.path.join(PROJECT_ROOT, "outputs", "plots", "no2_change_map.png"), width="stretch")
 
 st.markdown(
-    "<p class='caption-text'>Blue = NO₂ fell, red = NO₂ rose. The decline covers the polluted belt from England "
+    "<p class='caption-text'>Blue = NO₂ fell, red = NO₂ rose. The fall covers the polluted belt from England "
     "through the Low Countries and western Germany to the Po Valley, plus large cities, and it does not stop at "
     "the EU border.</p>",
     unsafe_allow_html=True,
@@ -168,8 +168,8 @@ st.markdown(
 
 st.info(
     "**Caveat:** the highly polluted comparison pixels are mostly in the United Kingdom, with some in "
-    "Switzerland and Serbia. The United Kingdom kept EU-derived vehicle emission standards, so "
-    "this check separates EU membership from pollution level, not EU-origin regulation from its absence."
+    "Switzerland and Serbia. The United Kingdom kept EU-derived vehicle emission standards, so this check "
+    "separates EU membership from pollution level, but not EU-origin regulation from its absence."
 )
 
 st.markdown("---")

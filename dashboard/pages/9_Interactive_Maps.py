@@ -8,9 +8,9 @@ from styles import apply_custom_style, PALETTE, embed_html
 
 apply_custom_style()
 
-st.markdown("<h1 style='text-align: center;'>🗺️ INTERACTIVE MAPS</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align: center;'>INTERACTIVE MAPS</h1>", unsafe_allow_html=True)
 st.markdown(
-    "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>Hover, Zoom, and Explore the Data Directly</h3>",
+    "<h3 style='text-align: center; color: #a78bfa; font-weight: 400;'>Hover and zoom to look at the data yourself</h3>",
     unsafe_allow_html=True,
 )
 st.markdown("---")
@@ -37,12 +37,12 @@ if os.path.exists(map_path):
         html = f.read()
     embed_html(html, height=650, scrolling=True)
 else:
-    st.warning(f"Map not found: outputs/interactive/{MAPS[choice]} — run build_interactive_maps.py first.")
+    st.warning(f"Map not found: outputs/interactive/{MAPS[choice]}. Run build_interactive_maps.py first.")
 
 st.markdown("---")
 st.markdown(
-    "<p class='caption-text'>Choropleth maps need an internet connection to load their base tiles. "
-    "Same underlying data as the static maps elsewhere in this dashboard, just hoverable and zoomable.</p>",
+    "<p class='caption-text'>The choropleth maps need an internet connection to load their base tiles. "
+    "They use the same data as the static maps on the other pages, with hover and zoom.</p>",
     unsafe_allow_html=True,
 )
 st.markdown(
